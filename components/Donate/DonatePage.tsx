@@ -1,7 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { Anchor, Button, Container, NumberInput, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import {
+  Anchor,
+  Button,
+  Container,
+  Group,
+  NumberInput,
+  SimpleGrid,
+  Stack,
+  Text,
+  Title,
+} from '@mantine/core';
+import Link from 'next/link';
 import { IconHeartHandshake, IconBook, IconUsers } from '@tabler/icons-react';
 import { StripeCheckout } from '@/components/Payments/StripeCheckout';
 import classes from './DonatePage.module.css';
@@ -142,6 +153,15 @@ export function DonatePage() {
 
       {/* Closing */}
       <div className={classes.closingSection}>
+        <Text className={classes.closingText}>
+          Looking for an ongoing way to support us? Become a member and enjoy benefits while
+          making a bigger impact.
+        </Text>
+        <Group justify="center">
+          <Button component={Link} href="/membership" variant="light" size="md">
+            Explore Membership
+          </Button>
+        </Group>
         <Text className={classes.closingNote}>
           The Mindfulness Center of Southern Utah is a 501(c)(3) nonprofit organization. Your
           donation may be tax-deductible to the extent allowed by law. Please consult your tax
